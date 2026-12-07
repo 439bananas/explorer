@@ -11,20 +11,27 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "MyApp", "target-membership": [ "MyApp" ] },
     {
+      "kind": "group",
+      "path": "Explorer",
+      "children": [
+        { "path": "Assets.xcassets", "target-membership": [ "Assignment/resources" ] },
+        { "path": "ContentView.swift", "target-membership": [ "Assignment/compile-sources" ] },
+        { "path": "Explorer.swift", "target-membership": [ "Assignment/compile-sources" ] },
+      ],
+    }, {
       "kind": "group",
       "name": "Products",
       "children": [
-        { "path": "<PRODUCTS>/MyApp.app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/Assignment.app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
       ],
     },
   ],
   "targets": [
     {
-      "name": "MyApp",
+      "name": "Assignment",
       "id": "000000000000000100000000",
-      "product": "Products/MyApp.app",
+      "product": "Products/Assignment.app",
       "product-type": "application",
       "build-phases": [
         "compile-sources",
@@ -62,7 +69,7 @@
         "SWIFT_EMIT_LOC_STRINGS": "YES",
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
         "SWIFT_VERSION": "5.0",
-        "TARGETED_DEVICE_FAMILY": "1,2,7",
+        "TARGETED_DEVICE_FAMILY": "1,2",
       },
     },
   ],
