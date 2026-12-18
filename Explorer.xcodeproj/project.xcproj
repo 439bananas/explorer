@@ -11,15 +11,12 @@
     ],
   },
   "files": [
+    { "path": "NavigationView.swift", "target-membership": [ "Assignment/compile-sources" ] },
+    { "kind": "folder", "path": "AppSetup", "target-membership": [ "Assignment" ] },
+    { "path": "Assets.xcassets", "target-membership": [ "Assignment/resources" ] },
+    { "path": "ContentView.swift", "target-membership": [ "Assignment/compile-sources" ] },
+    { "path": "Explorer.swift", "target-membership": [ "Assignment/compile-sources" ] },
     {
-      "kind": "group",
-      "path": "Explorer",
-      "children": [
-        { "path": "Assets.xcassets", "target-membership": [ "Assignment/resources" ] },
-        { "path": "ContentView.swift", "target-membership": [ "Assignment/compile-sources" ] },
-        { "path": "Explorer.swift", "target-membership": [ "Assignment/compile-sources" ] },
-      ],
-    }, {
       "kind": "group",
       "name": "Products",
       "children": [

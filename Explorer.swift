@@ -7,12 +7,7 @@ import SwiftUI
  */
 
 @main struct Explorer: App {
-    @ObservedObject private var jsonHandler = JSONHandling()
-    
-    // Create or load an inital JSON
-    init() {
-        jsonHandler.checkOptionsExist()
-    }
+    @State private var jsonHandler = JSONHandling()
     
     var body: some Scene {
         WindowGroup {

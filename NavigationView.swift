@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct NavigationView: View {
+    
     var body: some View = TabView {
         Tab("Map", systemImage: "map") {
             Text("A")
