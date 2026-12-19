@@ -9,14 +9,15 @@ import SwiftUI
 import Combine
 
 struct JSONHandling {
-    @State var optionsExist: Bool = false
-    @State var writeError: Bool = false
+    var optionsExist: Binding<Bool>
+    var writeError: Binding<Bool>
     let configOptionsPath = URL.applicationSupportDirectory.appending(path:"config.json")
-    
+
+/*    
     init() {
         checkOptionsExist()
     }
-    
+*/    
     // Create a new file with JSON contents
     func createJSON() {
         do {
@@ -24,7 +25,7 @@ struct JSONHandling {
             try FileManager.default.createDirectory(at: URL.applicationSupportDirectory, withIntermediateDirectories: true)
             try emptyJSON.write(to: configOptionsPath)
         } catch {
-            writeError = true
+            writeError.wrappedValue = true
         }
     }
     
@@ -44,13 +45,13 @@ struct JSONHandling {
                 let jsonContents = try Data(contentsOf: configOptionsPath)
                 let dec = try jsonDecoder.decode(ConfigOptions.self, from: jsonContents)
                 
-                optionsExist = dec.name.isEmpty
+                optionsExist.wrappedValue = dec.name.isEmpty
                 print(dec.name.isEmpty)
             }
         } catch DecodingError.dataCorrupted(_) { // If JSON no conform to class, recreate it....
             createJSON()
         } catch {
-            writeError = true
+            writeError.wrappedValue = true
             print(writeError)
         }
     }
@@ -63,9 +64,9 @@ struct JSONHandling {
             
             try jsonOptions.write(to: configOptionsPath)
             
-            //optionsExist = true
+            //optionsExist.wrappedValue = true
         } catch {
-            writeError = true
+            writeError.wrappedValue = true
             print(error)
         }
     }
