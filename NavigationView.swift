@@ -8,15 +8,15 @@
 import SwiftUI
 
 struct NavigationView: View {
-    
+
     var body: some View = TabView {
         Tab("Map", systemImage: "map") {
             Text("A")
         }
-        Tab("Photos", systemImage: "mappin") {
+        Tab("Photos", systemImage: "camera.fill") {
             Text("B")
         }
-        Tab("Locations", systemImage: "camera.fill") {
+        Tab("Locations", systemImage: "mappin") {
             Text("C")
         }
     }
