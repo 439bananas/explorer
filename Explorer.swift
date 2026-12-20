@@ -8,15 +8,16 @@ import SwiftUI
 
 @main struct Explorer: App {
     @State private var writeError: Bool
-    @State private var optionsExist: Bool
+    @State private var noOptionsExist: Bool
 
     init() {
         writeError = false
-        optionsExist = false
+        noOptionsExist = true
     }
     var body: some Scene {
         WindowGroup {
-            ContentView(jsonHandler: JSONHandling(optionsExist: $optionsExist, writeError: $writeError))
+            ContentView(
+                jsonHandler: JSONHandling(noOptionsExist: $noOptionsExist, writeError: $writeError))
         }
     }
 }
